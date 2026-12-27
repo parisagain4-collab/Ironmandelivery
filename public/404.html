@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Iron Man Delivery</title>
+    <script>
+      const path = window.location.pathname.replace(/^\/Ironmandelivery\/?/, '/')
+      const search = window.location.search || ''
+      const hash = window.location.hash || ''
+      const target = '/Ironmandelivery/' + (hash || '#' + (path === '/' ? '/' : path) + search)
+      window.location.replace(target)
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to Iron Man Delivery…</p>
+  </body>
+</html>
