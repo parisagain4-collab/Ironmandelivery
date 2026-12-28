@@ -67,7 +67,7 @@ export function AdminPage() {
     return (
       <AuthCard
         title="Create your dispatch passcode"
-        subtitle="First visit setup. Choose a passcode you can remember. It is stored only in this browser as a SHA-256 hash."
+        subtitle="Create a staff passcode for this browser. It is stored locally as a SHA-256 hash."
         error={authError}
         onSubmit={async (event) => {
           event.preventDefault()
@@ -87,14 +87,14 @@ export function AdminPage() {
           value={passcode}
           onChange={(event) => setPasscode(event.target.value)}
           placeholder="New dispatch passcode"
-          className="w-full rounded-2xl border border-white/10 bg-[#0d131a] px-4 py-3 text-titanium"
+          className="field"
         />
         <input
           type="password"
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
           placeholder="Confirm passcode"
-          className="w-full rounded-2xl border border-white/10 bg-[#0d131a] px-4 py-3 text-titanium"
+          className="field"
         />
       </AuthCard>
     )
@@ -103,8 +103,8 @@ export function AdminPage() {
   if (!adminUnlocked) {
     return (
       <AuthCard
-        title="Dispatch unlock"
-        subtitle="Enter the passcode created on this browser. You can change it later in Settings."
+        title="Staff sign in"
+        subtitle="Enter the dispatch passcode for this browser. You can change it later in Settings."
         error={authError}
         onSubmit={async (event) => {
           event.preventDefault()
@@ -117,7 +117,7 @@ export function AdminPage() {
           value={passcode}
           onChange={(event) => setPasscode(event.target.value)}
           placeholder="Dispatch passcode"
-          className="w-full rounded-2xl border border-white/10 bg-[#0d131a] px-4 py-3 text-titanium"
+          className="field"
         />
       </AuthCard>
     )
@@ -127,8 +127,8 @@ export function AdminPage() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-gold">Dispatch console</p>
-          <h1 className="font-display text-3xl text-titanium">Iron Man Delivery admin</h1>
+          <p className="text-xs uppercase tracking-[0.2em] text-gold">Staff operations</p>
+          <h1 className="font-display text-3xl text-white">Dispatch console</h1>
         </div>
         <button
           type="button"
@@ -149,7 +149,7 @@ export function AdminPage() {
 
       <div className="grid min-w-0 gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="metal-panel min-w-0 rounded-3xl p-4">
-          <h2 className="font-display text-lg text-titanium">Shipments</h2>
+          <h2 className="font-display text-lg text-white">Shipments</h2>
           <div className="mt-3 space-y-2">
             {shipments.map((shipment) => (
               <button
@@ -157,7 +157,7 @@ export function AdminPage() {
                 type="button"
                 onClick={() => setSelectedCode(shipment.code)}
                 className={`w-full rounded-2xl px-3 py-2 text-left text-sm ${
-                  selected?.code === shipment.code ? 'bg-arc/15 text-arc' : 'bg-white/5 text-titanium'
+                  selected?.code === shipment.code ? 'bg-emerald/15 text-emerald' : 'bg-white/5 text-white'
                 }`}
               >
                 <div className="font-semibold">{shipment.code}</div>
@@ -180,7 +180,7 @@ export function AdminPage() {
       </div>
 
       <section className="metal-panel rounded-3xl p-5">
-        <h2 className="font-display text-xl text-titanium">Email update history</h2>
+        <h2 className="font-display text-xl text-white">Email update history</h2>
         {emailLog.length === 0 ? (
           <p className="mt-2 text-sm text-steel">No client updates have been prepared yet.</p>
         ) : (
@@ -188,13 +188,13 @@ export function AdminPage() {
             {emailLog.map((entry) => (
               <article key={entry.id} className="rounded-2xl bg-white/5 p-4">
                 <div className="flex flex-wrap justify-between gap-2 text-sm">
-                  <strong className="text-titanium">{entry.subject}</strong>
+                  <strong className="text-white">{entry.subject}</strong>
                   <span className="text-steel">{formatDateTime(entry.sentAt)}</span>
                 </div>
                 <p className="text-xs text-steel">
                   To {entry.to} · {entry.method} · {entry.status}
                 </p>
-                <pre className="mt-2 max-w-full overflow-auto whitespace-pre-wrap break-all text-xs text-titanium/90">{entry.body}</pre>
+                <pre className="mt-2 max-w-full overflow-auto whitespace-pre-wrap break-all text-xs text-silver/90">{entry.body}</pre>
               </article>
             ))}
           </div>
@@ -226,11 +226,12 @@ function AuthCard({
   return (
     <div className="mx-auto max-w-lg px-4 py-16">
       <form onSubmit={onSubmit} className="metal-panel space-y-4 rounded-3xl p-6">
-        <h1 className="font-display text-2xl text-titanium">{title}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Iron Man Delivery</p>
+        <h1 className="font-display text-2xl text-white">{title}</h1>
         <p className="text-sm text-steel">{subtitle}</p>
         {children}
         {error && <p className="text-sm text-amber">{error}</p>}
-        <button type="submit" className="w-full rounded-2xl bg-gold px-4 py-3 font-semibold text-graphite">
+        <button type="submit" className="w-full rounded-2xl bg-gold px-4 py-3 font-semibold text-ink">
           Continue
         </button>
       </form>
@@ -313,11 +314,11 @@ function CreateShipmentForm({
 
   return (
     <form onSubmit={onSubmit} className="metal-panel grid min-w-0 gap-3 overflow-hidden rounded-3xl p-5 sm:grid-cols-2">
-      <h2 className="font-display text-xl text-titanium sm:col-span-2">Create new shipment</h2>
+        <h2 className="font-display text-xl text-white sm:col-span-2">Create new shipment</h2>
       <select
         value={type}
         onChange={(event) => setType(event.target.value as ShipmentType)}
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       >
         <option value="pet">Pet Transport</option>
         <option value="package">Package Delivery</option>
@@ -326,37 +327,37 @@ function CreateShipmentForm({
         value={clientName}
         onChange={(event) => setClientName(event.target.value)}
         placeholder="Client name"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <input
         value={clientEmail}
         onChange={(event) => setClientEmail(event.target.value)}
         placeholder="Client email"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <input
         value={eta}
         onChange={(event) => setEta(event.target.value)}
         type="datetime-local"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <input
         value={origin}
         onChange={(event) => setOrigin(event.target.value)}
         placeholder="Origin"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <input
         value={destination}
         onChange={(event) => setDestination(event.target.value)}
         placeholder="Destination"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <input
         value={via}
         onChange={(event) => setVia(event.target.value)}
         placeholder="Waypoints, comma separated"
-        className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium sm:col-span-2"
+        className="field sm:col-span-2"
       />
       {type === 'pet' ? (
         <>
@@ -364,13 +365,13 @@ function CreateShipmentForm({
             value={petName}
             onChange={(event) => setPetName(event.target.value)}
             placeholder="Pet name"
-            className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+            className="field"
           />
           <input
             value={breed}
             onChange={(event) => setBreed(event.target.value)}
             placeholder="Breed"
-            className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+            className="field"
           />
         </>
       ) : (
@@ -379,17 +380,17 @@ function CreateShipmentForm({
             value={contents}
             onChange={(event) => setContents(event.target.value)}
             placeholder="Package contents"
-            className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+            className="field"
           />
           <input
             value={weight}
             onChange={(event) => setWeight(event.target.value)}
             placeholder="Weight lb"
-            className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+            className="field"
           />
         </>
       )}
-      <button type="submit" className="rounded-2xl bg-arc px-4 py-2 font-semibold text-graphite sm:col-span-2">
+      <button type="submit" className="rounded-2xl bg-emerald px-4 py-2 font-semibold text-ink sm:col-span-2">
         Generate tracking code
       </button>
       {message && <p className="text-sm text-gold sm:col-span-2">{message}</p>}
@@ -522,7 +523,7 @@ function ShipmentEditor({
     <section className="metal-panel min-w-0 space-y-5 overflow-hidden rounded-3xl p-5">
       <div>
         <div className="text-xs uppercase tracking-[0.18em] text-steel">{typeLabel(shipment.type)}</div>
-        <h2 className="font-display text-2xl text-titanium">{shipment.code}</h2>
+        <h2 className="font-display text-2xl text-white">{shipment.code}</h2>
         <p className="text-sm text-steel">
           {shipment.clientName} · {shipment.clientEmail}
         </p>
@@ -551,7 +552,7 @@ function ShipmentEditor({
                 setProgress(waypoint.progress)
                 setLocation(waypoint.name)
               }}
-              className="rounded-full border border-white/10 px-3 py-1 text-xs text-titanium"
+              className="rounded-full border border-white/10 px-3 py-1 text-xs text-white"
             >
               {waypoint.name}
             </button>
@@ -562,12 +563,12 @@ function ShipmentEditor({
       <input
         value={location}
         onChange={(event) => setLocation(event.target.value)}
-        className="w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       />
       <select
         value={stage}
         onChange={(event) => setStage(event.target.value as ShipmentStage)}
-        className="w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field"
       >
         {STAGES.map((item) => (
           <option key={item.id} value={item.id}>
@@ -575,7 +576,7 @@ function ShipmentEditor({
           </option>
         ))}
       </select>
-      <button type="button" onClick={applyMovement} className="rounded-2xl bg-white/10 px-4 py-2 text-sm text-titanium">
+      <button type="button" onClick={applyMovement} className="rounded-2xl bg-white/10 px-4 py-2 text-sm text-white">
         Save live movement
       </button>
 
@@ -584,7 +585,7 @@ function ShipmentEditor({
         <select
           value={pauseReason}
           onChange={(event) => setPauseReason(event.target.value)}
-          className="mt-3 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-3"
         >
           {PAUSE_REASONS.map((reason) => (
             <option key={reason}>{reason}</option>
@@ -594,20 +595,20 @@ function ShipmentEditor({
           value={customReason}
           onChange={(event) => setCustomReason(event.target.value)}
           placeholder="Custom stop note (optional)"
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-2"
         />
         <label className="mt-2 block text-sm text-steel">Expected resume</label>
         <input
           type="datetime-local"
           value={resumeAt}
           onChange={(event) => setResumeAt(event.target.value)}
-          className="mt-1 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-1"
         />
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={pauseVan} className="rounded-2xl bg-amber px-4 py-2 font-semibold text-graphite">
+          <button type="button" onClick={pauseVan} className="rounded-2xl bg-amber px-4 py-2 font-semibold text-ink">
             Pause van
           </button>
-          <button type="button" onClick={resumeVan} className="rounded-2xl bg-arc px-4 py-2 font-semibold text-graphite">
+          <button type="button" onClick={resumeVan} className="rounded-2xl bg-emerald px-4 py-2 font-semibold text-ink">
             Resume van
           </button>
         </div>
@@ -618,13 +619,13 @@ function ShipmentEditor({
       )}
 
       <div className="rounded-2xl bg-white/5 p-4">
-        <h3 className="font-display text-lg text-titanium">Client email update</h3>
+        <h3 className="font-display text-lg text-white">Client email update</h3>
         <p className="mt-1 text-sm text-steel">Preview uses the latest saved shipment record and shareable link.</p>
-        <pre className="mt-3 max-h-56 max-w-full overflow-auto whitespace-pre-wrap break-all rounded-2xl bg-black/20 p-3 text-xs text-titanium">
+        <pre className="mt-3 max-h-56 max-w-full overflow-auto whitespace-pre-wrap break-all rounded-2xl bg-black/20 p-3 text-xs text-white">
           {preview.body}
         </pre>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={sendEmail} className="rounded-2xl bg-gold px-4 py-2 font-semibold text-graphite">
+          <button type="button" onClick={sendEmail} className="rounded-2xl bg-gold px-4 py-2 font-semibold text-ink">
             Send Email Update to Client
           </button>
           <a
@@ -632,15 +633,15 @@ function ShipmentEditor({
             onClick={() =>
               onEmail(createEmailLogEntry(shipment, preview.subject, preview.body, preview.shareUrl, 'mailto', 'opened'))
             }
-            className="rounded-2xl border border-white/10 px-4 py-2 text-sm text-titanium"
+            className="rounded-2xl border border-white/10 px-4 py-2 text-sm text-white"
           >
             Open mailto
           </a>
-          <button type="button" onClick={copyLink} className="rounded-2xl border border-arc/40 px-4 py-2 text-sm text-arc">
+          <button type="button" onClick={copyLink} className="rounded-2xl border border-emerald/40 px-4 py-2 text-sm text-emerald">
             Copy Shareable Tracking Link
           </button>
         </div>
-        {copied && <p className="mt-2 text-sm text-arc">{copied}</p>}
+        {copied && <p className="mt-2 text-sm text-emerald">{copied}</p>}
         {emailNote && <p className="mt-2 text-sm text-gold">{emailNote}</p>}
       </div>
     </section>
@@ -661,31 +662,31 @@ function PetTelemetryEditor({
   const [walk, setWalk] = useState(toLocalInputValue(pet.lastWalk))
 
   return (
-    <div className="rounded-2xl border border-arc/20 p-4">
-      <h3 className="font-display text-lg text-titanium">Pet care telemetry</h3>
+    <div className="rounded-2xl border border-emerald/20 p-4">
+      <h3 className="font-display text-lg text-white">Pet care telemetry</h3>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <input
           value={temp}
           onChange={(event) => setTemp(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field"
         />
         <input
           type="datetime-local"
           value={hydration}
           onChange={(event) => setHydration(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field"
         />
         <input
           type="datetime-local"
           value={walk}
           onChange={(event) => setWalk(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field"
         />
       </div>
       <textarea
         value={notes}
         onChange={(event) => setNotes(event.target.value)}
-        className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+        className="field mt-2 min-h-24"
       />
       <button
         type="button"
@@ -712,7 +713,7 @@ function PetTelemetryEditor({
             ],
           })
         }
-        className="mt-3 rounded-2xl bg-arc px-4 py-2 text-sm font-semibold text-graphite"
+        className="mt-3 rounded-2xl bg-emerald px-4 py-2 text-sm font-semibold text-ink"
       >
         Save pet telemetry
       </button>
@@ -739,25 +740,25 @@ function SettingsPanel({
   return (
     <section className="metal-panel grid min-w-0 gap-4 overflow-hidden rounded-3xl p-5 sm:grid-cols-2">
       <div>
-        <h2 className="font-display text-xl text-titanium">Contact settings</h2>
-        <p className="mt-1 text-sm text-steel">Public site shows Coming Soon until phone and address are saved.</p>
+        <h2 className="font-display text-xl text-white">Contact settings</h2>
+        <p className="mt-1 text-sm text-steel">Leave phone or office blank to hide those rows on the public site.</p>
         <input
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
           placeholder="Phone number"
-          className="mt-3 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-3"
         />
         <input
           value={address}
           onChange={(event) => setAddress(event.target.value)}
           placeholder="Office address"
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-2"
         />
         <input
           value={hours}
           onChange={(event) => setHours(event.target.value)}
           placeholder="Support hours"
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-2"
         />
         <button
           type="button"
@@ -765,26 +766,26 @@ function SettingsPanel({
             onSaveContact({ ...contact, phone, address, hours, email: COMPANY_EMAIL })
             setNote('Contact settings saved.')
           }}
-          className="mt-3 rounded-2xl bg-white/10 px-4 py-2 text-sm text-titanium"
+          className="mt-3 rounded-2xl bg-white/10 px-4 py-2 text-sm text-white"
         >
           Save contact settings
         </button>
       </div>
       <div>
-        <h2 className="font-display text-xl text-titanium">Change dispatch passcode</h2>
+        <h2 className="font-display text-xl text-white">Change dispatch passcode</h2>
         <input
           type="password"
           value={currentPass}
           onChange={(event) => setCurrentPass(event.target.value)}
           placeholder="Current passcode"
-          className="mt-3 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-3"
         />
         <input
           type="password"
           value={nextPass}
           onChange={(event) => setNextPass(event.target.value)}
           placeholder="New passcode"
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d131a] px-3 py-2 text-titanium"
+          className="field mt-2"
         />
         <button
           type="button"
@@ -792,7 +793,7 @@ function SettingsPanel({
             const ok = await onChangePasscode(currentPass, nextPass)
             setNote(ok ? 'Passcode updated.' : 'Current passcode did not match.')
           }}
-          className="mt-3 rounded-2xl bg-gold px-4 py-2 text-sm font-semibold text-graphite"
+          className="mt-3 rounded-2xl bg-gold px-4 py-2 text-sm font-semibold text-ink"
         >
           Update passcode
         </button>

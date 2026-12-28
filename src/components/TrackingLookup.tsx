@@ -4,18 +4,24 @@ import { DEMO_CODES } from '../lib/seed'
 
 interface TrackingLookupProps {
   initialCode?: string
-  compact?: boolean
+  showSamples?: boolean
+  tone?: 'dark' | 'light'
 }
 
-export function TrackingLookup({ initialCode = '', compact = false }: TrackingLookupProps) {
+export function TrackingLookup({
+  initialCode = '',
+  showSamples = false,
+  tone = 'dark',
+}: TrackingLookupProps) {
   const navigate = useNavigate()
   const [code, setCode] = useState(initialCode)
   const [error, setError] = useState('')
+  const light = tone === 'light'
 
   function go(nextCode: string) {
     const normalized = nextCode.trim().toUpperCase()
     if (!/^IMD-(PET|PKG)-\d{4}$/.test(normalized)) {
-      setError('Enter a tracking code like IMD-PET-8492.')
+      setError('Enter a valid Iron Man Delivery tracking code.')
       return
     }
     setError('')
@@ -28,7 +34,7 @@ export function TrackingLookup({ initialCode = '', compact = false }: TrackingLo
   }
 
   return (
-    <div className={compact ? '' : 'hero-track fade-up rounded-3xl p-4 sm:p-5'}>
+    <div>
       <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="tracking-code">
           Tracking code
@@ -38,31 +44,37 @@ export function TrackingLookup({ initialCode = '', compact = false }: TrackingLo
           value={code}
           onChange={(event) => setCode(event.target.value)}
           placeholder="Enter tracking code"
-          className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-[#0d131a] px-4 py-3 text-titanium outline-none ring-arc/40 placeholder:text-steel focus:ring-2"
+          className={light ? 'field-light min-w-0 flex-1' : 'field min-w-0 flex-1'}
         />
         <button
           type="submit"
-          className="rounded-2xl bg-gradient-to-r from-arc to-gold px-5 py-3 font-display text-sm font-semibold text-graphite"
+          className="rounded-2xl bg-gold px-5 py-3 text-sm font-bold text-ink hover:bg-[#d4b36d]"
         >
           Track shipment
         </button>
       </form>
       {error && <p className="mt-2 text-sm text-amber">{error}</p>}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {DEMO_CODES.map((demo) => (
-          <button
-            key={demo}
-            type="button"
-            onClick={() => {
-              setCode(demo)
-              go(demo)
-            }}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-titanium hover:border-arc/50 hover:text-arc"
-          >
-            {demo}
-          </button>
-        ))}
-      </div>
+      {showSamples && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {DEMO_CODES.map((demo) => (
+            <button
+              key={demo}
+              type="button"
+              onClick={() => {
+                setCode(demo)
+                go(demo)
+              }}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                light
+                  ? 'border-ink/10 bg-white text-ink hover:border-gold'
+                  : 'border-white/10 bg-white/5 text-silver hover:border-gold/50 hover:text-gold'
+              }`}
+            >
+              {demo}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

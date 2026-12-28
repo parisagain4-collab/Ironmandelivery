@@ -34,19 +34,19 @@ export function RouteMap({ shipment }: { shipment: Shipment }) {
     <div className="metal-panel overflow-hidden rounded-3xl p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-lg text-titanium">Live route map</h3>
+          <h3 className="font-display text-lg text-white">Live route map</h3>
           <p className="text-sm text-steel">
             {shipment.origin} → {shipment.destination}
           </p>
         </div>
         <div
           className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${
-            paused ? 'bg-amber/20 text-amber' : moving ? 'bg-arc/15 text-arc' : 'bg-white/10 text-titanium'
+            paused ? 'bg-amber/20 text-amber' : moving ? 'bg-emerald/15 text-emerald' : 'bg-white/10 text-silver'
           }`}
         >
           <span className="relative flex h-2.5 w-2.5">
-            {moving && <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-arc" />}
-            <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${paused ? 'bg-amber' : 'bg-arc'}`} />
+            {moving && <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-emerald" />}
+            <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${paused ? 'bg-amber' : 'bg-emerald'}`} />
           </span>
           {paused ? 'PAUSED / STOPPED' : moving ? 'LIVE · MOVING' : shipment.stage === 'delivered' ? 'DELIVERED' : 'HOLDING'}
         </div>
@@ -54,8 +54,8 @@ export function RouteMap({ shipment }: { shipment: Shipment }) {
       <svg viewBox="0 0 700 240" className="h-auto w-full" role="img" aria-label="Animated shipment route">
         <defs>
           <linearGradient id="routeStroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#2ee6d6" />
-            <stop offset="100%" stopColor="#e0b14a" />
+            <stop offset="0%" stopColor="#2f9e7b" />
+            <stop offset="100%" stopColor="#c6a15b" />
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="700" height="240" rx="24" fill="#0d131a" />
@@ -83,10 +83,10 @@ export function RouteMap({ shipment }: { shipment: Shipment }) {
           )
         })}
         <g transform={`translate(${van.x} ${van.y})`}>
-          {moving && <circle r="16" fill="none" stroke="#2ee6d6" className="beacon-ring" />}
-          {paused && <circle r="16" fill="none" stroke="#f0a202" className="beacon-ring" />}
+          {moving && <circle r="16" fill="none" stroke="#2f9e7b" className="beacon-ring" />}
+          {paused && <circle r="16" fill="none" stroke="#d4922a" className="beacon-ring" />}
           <g className={moving ? 'van-bob' : ''}>
-            <rect x="-16" y="-10" width="28" height="16" rx="4" fill={paused ? '#f0a202' : '#2ee6d6'} />
+            <rect x="-16" y="-10" width="28" height="16" rx="4" fill={paused ? '#d4922a' : '#2f9e7b'} />
             <rect x="8" y="-6" width="10" height="12" rx="2" fill="#e8eef4" />
             <circle cx="-8" cy="8" r="3.2" fill="#10151c" />
             <circle cx="8" cy="8" r="3.2" fill="#10151c" />
@@ -95,7 +95,7 @@ export function RouteMap({ shipment }: { shipment: Shipment }) {
       </svg>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-steel">
         <span>Current location: {shipment.currentLocation}</span>
-        <span className="font-semibold text-titanium">{shipment.progress}% complete</span>
+        <span className="font-semibold text-white">{shipment.progress}% complete</span>
       </div>
     </div>
   )

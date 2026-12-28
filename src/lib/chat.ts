@@ -9,9 +9,7 @@ export interface ChatAnswer {
 }
 
 function contactFallback(contact: ContactSettings): string {
-  const phone = contact.phone.trim()
-    ? ` Phone on file: ${contact.phone}.`
-    : ' Phone and office address are coming soon.'
+  const phone = contact.phone.trim() ? ` Phone on file: ${contact.phone}.` : ''
   return `If you need a detail that is not on the live record, email ${contact.email || COMPANY_EMAIL}.${phone}`
 }
 
@@ -68,12 +66,12 @@ function policyAnswer(question: string, contact: ContactSettings): string | null
   if (/(phone|call|number)/.test(q)) {
     return contact.phone.trim()
       ? `Dispatch phone: ${contact.phone}. You can also email ${contact.email || COMPANY_EMAIL}.`
-      : `A public phone number is coming soon. Please email ${contact.email || COMPANY_EMAIL}.`
+      : `Please email ${contact.email || COMPANY_EMAIL} and dispatch will follow up.`
   }
   if (/(address|office|where are you located|headquarters)/.test(q)) {
     return contact.address.trim()
       ? `Office address: ${contact.address}. Hours: ${contact.hours}.`
-      : `The physical office address is coming soon. Please email ${contact.email || COMPANY_EMAIL}. Hours: ${contact.hours}.`
+      : `Please email ${contact.email || COMPANY_EMAIL} for office details. Hours: ${contact.hours}.`
   }
   if (/(email|contact|support)/.test(q)) {
     return `You can reach ${COMPANY_NAME} at ${contact.email || COMPANY_EMAIL}. ${contact.hours}.`
@@ -105,7 +103,7 @@ export function answerTrackingQuestion(
   }
 
   const policy = policyAnswer(trimmed, contact)
-  const q = trimmed.toLowerCase()
+  const q = trimmed.replace(/\bIMD-(?:PET|PKG)-\d{4}\b/gi, ' ').toLowerCase()
   const asksShipment =
     /(where|location|progress|percent|pause|paused|stop|stopped|resume|pet|dog|cat|hydrat|walk|temp|cabin|eta|arrive|when|history|checkpoint|status|moving|van|deliver)/.test(
       q,
@@ -114,18 +112,15 @@ export function answerTrackingQuestion(
   if (!shipment) {
     if (policy && !asksShipment) return { text: policy }
     return {
-      text: `I can look up a live Iron Man Delivery shipment as soon as I have a tracking code. Please share a code such as IMD-PET-8492, or open a tracking page first. ${contactFallback(contact)}`,
+      text: `I can look up a live Iron Man Delivery shipment as soon as I have a tracking code. Please share the code from your confirmation email, or open the tracking page first. ${contactFallback(contact)}`,
     }
   }
 
   if (/(why).*(pause|stop)|pause|paused|stopped|resume|why is the van/.test(q)) {
     return { text: `${describePause(shipment)} Current location: ${shipment.currentLocation}.`, shipmentCode: shipment.code }
   }
-  if (/(pet|dog|cat|hydrat|walk|temp|cabin|comfort|feeding|handler)/.test(q)) {
-    return { text: describePet(shipment, contact), shipmentCode: shipment.code }
-  }
-  if (/(history|checkpoint|timeline|what happened)/.test(q)) {
-    return { text: describeHistory(shipment), shipmentCode: shipment.code }
+  if (/(where|location|right now|status|moving|van)/.test(q)) {
+    return { text: describeStatus(shipment), shipmentCode: shipment.code }
   }
   if (/(eta|when will|arrive|arrival)/.test(q)) {
     return {
@@ -139,8 +134,11 @@ export function answerTrackingQuestion(
       shipmentCode: shipment.code,
     }
   }
-  if (/(where|location|right now|status|moving|van)/.test(q)) {
-    return { text: describeStatus(shipment), shipmentCode: shipment.code }
+  if (/(history|checkpoint|timeline|what happened)/.test(q)) {
+    return { text: describeHistory(shipment), shipmentCode: shipment.code }
+  }
+  if (/(how is my pet|pet doing|dog|cat|hydrat|walk|temp|cabin|comfort|feeding|handler)/.test(q)) {
+    return { text: describePet(shipment, contact), shipmentCode: shipment.code }
   }
   if (policy) {
     return { text: `${policy} For ${shipment.code}: ${describeStatus(shipment)}`, shipmentCode: shipment.code }
