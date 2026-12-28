@@ -25,14 +25,14 @@ export function MilestoneBar({ shipment }: { shipment: Shipment }) {
               active
                 ? shipment.stage === 'paused'
                   ? 'border-amber/50 bg-amber/15'
-                  : 'border-arc/40 bg-arc/10'
+                  : 'border-emerald/40 bg-emerald/10'
                 : complete
                   ? 'border-white/10 bg-white/5'
                   : 'border-white/5 bg-black/10'
             }`}
           >
             <div className="text-[11px] uppercase tracking-wider text-steel">Step {index + 1}</div>
-            <div className={`mt-1 text-sm font-semibold ${active ? 'text-titanium' : 'text-steel'}`}>
+            <div className={`mt-1 text-sm font-semibold ${active ? 'text-white' : 'text-steel'}`}>
               {stage.label}
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -41,7 +41,7 @@ export function MilestoneBar({ shipment }: { shipment: Shipment }) {
                   active && shipment.stage === 'paused'
                     ? 'bg-amber'
                     : complete || active
-                      ? 'bg-arc'
+                      ? 'bg-emerald'
                       : 'bg-transparent'
                 }`}
                 style={{ width: complete || active ? '100%' : skipped ? '35%' : '0%' }}

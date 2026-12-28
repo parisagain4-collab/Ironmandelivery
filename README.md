@@ -1,12 +1,21 @@
 # Iron Man Delivery
 
-Live pet and package tracking site for Iron Man Delivery. Customers can look up a shipment, watch the van on an animated route map, and open shareable live tracking links on any device. Dispatch manages movement, pause/resume events, pet-care telemetry, and client email updates from the admin console.
+Pet relocation and tracked package delivery site for Iron Man Delivery. Visitors can request a quote, follow a shipment on an animated route map, and open shareable live tracking links on any device. Staff manage movement, pause/resume events, pet-care telemetry, and client email updates from a separate admin portal.
 
 Public site: [https://parisagain4-collab.github.io/Ironmandelivery/](https://parisagain4-collab.github.io/Ironmandelivery/)
 
 Contact: [ironmandeliverytm@gmail.com](mailto:ironmandeliverytm@gmail.com)
 
-## Demo tracking codes
+## Public pages
+
+- `#/` Home
+- `#/services` Services
+- `#/track` and `#/track/:code` Live tracking
+- `#/how-it-works` How it works and safety
+- `#/about` About and reviews
+- `#/contact` Contact and quote request
+
+## Sample tracking codes
 
 - `IMD-PET-8492` — Golden Retriever Max, Dallas to Chicago, currently paused in Memphis
 - `IMD-PKG-3104` — Priority package in transit from New York to Miami
@@ -19,11 +28,11 @@ npm install
 npm run dev
 ```
 
-The app uses hash routing (`#/`, `#/track/:code`, `#/admin`) and Vite `base: "/Ironmandelivery/"` so GitHub Pages refreshes do not 404.
+The app uses hash routing and Vite `base: "/Ironmandelivery/"` so GitHub Pages refreshes do not 404.
 
-## Dispatch admin
+## Staff portal
 
-Open `#/admin`. On the first visit, create a dispatch passcode in the browser. The passcode is stored locally as a SHA-256 hash and can be changed later in Settings.
+Open `#/admin` directly. The public navigation does not link to this page. On the first visit, create a dispatch passcode in the browser. The passcode is stored locally as a SHA-256 hash and can be changed later in Settings.
 
 ## GitHub Pages
 

@@ -6,11 +6,11 @@
       <stop offset="1" stop-color="#2a3340"/>
     </linearGradient>
     <linearGradient id="c" x1="20" y1="18" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2ee6d6"/>
-      <stop offset="1" stop-color="#e0b14a"/>
+      <stop stop-color="#2f9e7b"/>
+      <stop offset="1" stop-color="#c6a15b"/>
     </linearGradient>
   </defs>
-  <path d="M32 4 54 14v18c0 14-9.4 24.4-22 28C19.4 56.4 10 46 10 32V14L32 4Z" fill="url(#g)" stroke="#2ee6d6" stroke-width="1.5"/>
+  <path d="M32 4 54 14v18c0 14-9.4 24.4-22 28C19.4 56.4 10 46 10 32V14L32 4Z" fill="url(#g)" stroke="#c6a15b" stroke-width="1.5"/>
   <circle cx="24" cy="26" r="3.2" fill="url(#c)"/>
   <circle cx="32" cy="22.5" r="3.4" fill="url(#c)"/>
   <circle cx="40" cy="26" r="3.2" fill="url(#c)"/>
