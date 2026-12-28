@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --color-graphite: #10151c;
+  --color-graphite-2: #171e28;
+  --color-steel: #8b97a6;
+  --color-titanium: #d7dee6;
+  --color-arc: #2ee6d6;
+  --color-gold: #e0b14a;
+  --color-cream: #f6efe4;
+  --color-amber: #f0a202;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: #e8eef4;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(46, 230, 214, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(224, 177, 74, 0.1), transparent 50%),
+    linear-gradient(180deg, #0c1117 0%, #141b24 45%, #10151c 100%);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.metal-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    linear-gradient(135deg, #1b2430, #121820 55%, #1a222c);
+  border: 1px solid rgba(215, 222, 230, 0.12);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-track {
+  background: linear-gradient(90deg, rgba(46, 230, 214, 0.16), rgba(224, 177, 74, 0.12));
+  box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.28), 0 0 32px rgba(46, 230, 214, 0.12);
+  animation: heroGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes heroGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.28), 0 0 24px rgba(46, 230, 214, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(224, 177, 74, 0.4), 0 0 36px rgba(46, 230, 214, 0.22);
+  }
+}
+
+@keyframes pulseBeacon {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes vanBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pausePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 162, 2, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(240, 162, 2, 0);
+  }
+}
+
+.beacon-ring {
+  animation: pulseBeacon 1.8s ease-out infinite;
+}
+
+.van-bob {
+  animation: vanBob 1.4s ease-in-out infinite;
+}
+
+.pause-banner {
+  animation: pausePulse 1.8s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.55s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
